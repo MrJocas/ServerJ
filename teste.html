@@ -1,0 +1,401 @@
+Nome do projeto: LoveMatch
+
+HTML
++
+CSS
++
+JavaScript
+ 
+100%
+demonstrativo
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoveMatch - Encontre alguém especial</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff5f7;
+  color: #29212a;
+}
+
+header {
+  background: white;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px #00000010;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #f13d72;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #444;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px 30px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: #f13d72;
+}
+
+.hero p {
+  color: #777;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.profile {
+  width: 320px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #00000015;
+  transition: .3s;
+}
+
+.profile img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.info {
+  padding: 20px;
+}
+
+.info h2 {
+  font-size: 24px;
+}
+
+.info p {
+  margin-top: 8px;
+  color: #777;
+}
+
+.tags {
+  margin-top: 15px;
+}
+
+.tags span {
+  display: inline-block;
+  background: #ffe5ed;
+  color: #e83c70;
+  padding: 7px 12px;
+  border-radius: 20px;
+  margin: 3px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+.actions button {
+  width: 65px;
+  height: 65px;
+  border: none;
+  border-radius: 50%;
+  font-size: 27px;
+  cursor: pointer;
+  background: #fff0f4;
+  transition: .2s;
+}
+
+.actions button:hover {
+  transform: scale(1.12);
+}
+
+.like {
+  color: #f13d72;
+}
+
+.pass {
+  color: #888;
+}
+
+.sidebar {
+  width: 280px;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  height: fit-content;
+  box-shadow: 0 8px 30px #00000010;
+}
+
+.sidebar h3 {
+  margin-bottom: 15px;
+}
+
+.sidebar input,
+.sidebar select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #f13d72;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.matches {
+  text-align: center;
+  padding: 35px;
+  background: white;
+  margin-top: 40px;
+}
+
+.matches h2 {
+  color: #f13d72;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+}
+
+#message {
+  text-align: center;
+  color: #f13d72;
+  font-weight: bold;
+  min-height: 25px;
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 18px;
+  }
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .profile {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">❤️ LoveMatch</div>
+  <nav>
+    <a href="#">Início</a>
+    <a href="#matches">Matches</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Seu próximo amor pode estar <span>aqui!</span></h1>
+  <p>Conheça pessoas, faça amizades e encontre conexões verdadeiras.</p>
+</section>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <h3>🔎 Encontrar pessoas</h3>
+
+    <label>Procurando por:</label>
+    <select>
+      <option>Todos</option>
+      <option>Mulheres</option>
+      <option>Homens</option>
+    </select>
+
+    <label>Idade mínima:</label>
+    <input type="number" value="18" min="18">
+
+    <label>Idade máxima:</label>
+    <input type="number" value="35" min="18">
+
+    <label>Cidade:</label>
+    <input type="text" placeholder="Sua cidade">
+
+    <button onclick="alert('Filtros de demonstração aplicados!')">
+      Aplicar filtros
+    </button>
+  </aside>
+
+  <div class="profile" id="profile">
+    <img id="photo"
+    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+    alt="Foto de perfil">
+
+    <div class="info">
+      <h2 id="name">Mariana, 24</h2>
+      <p id="city">📍 São Paulo, Brasil</p>
+      <p id="bio">Adoro viajar, música, praia e conhecer pessoas novas!</p>
+
+      <div class="tags" id="tags">
+        <span>Viagens</span>
+        <span>Música</span>
+        <span>Praia</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="pass" onclick="passar()">✕</button>
+      <button class="like" onclick="curtir()">♥</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="message"></div>
+
+<section class="matches" id="matches">
+  <h2>❤️ Seus Matches</h2>
+  <p id="matchCount">Você ainda não tem matches.</p>
+</section>
+
+<section class="matches" id="sobre">
+  <h2>Sobre o LoveMatch</h2>
+  <p>Um espaço para conhecer pessoas e criar conexões especiais.</p>
+</section>
+
+<footer>
+  © 2026 LoveMatch - Projeto demonstrativo.
+</footer>
+
+<script>
+
+const pessoas = [
+  {
+    nome: "Mariana, 24",
+    cidade: "📍 São Paulo, Brasil",
+    bio: "Adoro viajar, música, praia e conhecer pessoas novas!",
+    foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600",
+    tags: ["Viagens", "Música", "Praia"]
+  },
+  {
+    nome: "Lucas, 27",
+    cidade: "📍 Rio de Janeiro, Brasil",
+    bio: "Gosto de academia, cinema e aventuras.",
+    foto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600",
+    tags: ["Academia", "Cinema", "Aventura"]
+  },
+  {
+    nome: "Sofia, 22",
+    cidade: "📍 Curitiba, Brasil",
+    bio: "Apaixonada por livros, café e natureza.",
+    foto: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600",
+    tags: ["Livros", "Café", "Natureza"]
+  },
+  {
+    nome: "Gabriel, 25",
+    cidade: "📍 Belo Horizonte, Brasil",
+    bio: "Música, esportes e boas conversas!",
+    foto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600",
+    tags: ["Esportes", "Música", "Amizade"]
+  }
+];
+
+let atual = 0;
+let matches = 0;
+
+function mostrarPessoa() {
+  if (atual >= pessoas.length) {
+    document.getElementById("profile").innerHTML =
+      "<div class='info'><h2>Acabaram os perfis!</h2><p>Volte mais tarde para conhecer novas pessoas.</p><button onclick='reiniciar()'>Ver novamente</button></div>";
+    return;
+  }
+
+  const p = pessoas[atual];
+
+  document.getElementById("photo").src = p.foto;
+  document.getElementById("name").textContent = p.nome;
+  document.getElementById("city").textContent = p.cidade;
+  document.getElementById("bio").textContent = p.bio;
+
+  document.getElementById("tags").innerHTML =
+    p.tags.map(tag => `<span>${tag}</span>`).join("");
+}
+
+function passar() {
+  document.getElementById("message").textContent =
+    "Você passou para o próximo perfil.";
+  atual++;
+  mostrarPessoa();
+}
+
+function curtir() {
+  matches++;
+
+  document.getElementById("message").textContent =
+    "❤️ Curtida registrada! Match de demonstração!";
+
+  document.getElementById("matchCount").textContent =
+    matches + " curtida(s) registrada(s) neste teste.";
+
+  atual++;
+  mostrarPessoa();
+}
+
+function reiniciar() {
+  atual = 0;
+  mostrarPessoa();
+  document.getElementById("message").textContent = "";
+}
+
+</script>
+
+</body>
+</html>
